@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#c91525">
+  <title>Admin SAPA ALI</title>
+  <link rel="icon" type="image/webp" href="assets/logo-sapa-ali.webp">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-page">
+  <div id="loginView" class="login-wrap">
+    <div class="login-card">
+      <a class="login-logo" href="index.html"><img src="assets/logo-sapa-ali.webp" alt="Logo SAPA ALI"></a>
+      <span class="eyebrow">AREA TERBATAS</span>
+      <h1>Login Admin</h1>
+      <p>Masuk untuk mengelola aspirasi dan pengaduan masyarakat.</p>
+      <form id="loginForm">
+        <div class="field"><label for="username">Username</label><input id="username" autocomplete="username" required placeholder="Username admin"></div>
+        <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Password"></div>
+        <button class="btn btn-primary btn-submit" id="loginBtn">Masuk Dashboard <span>➜</span></button>
+        <div id="loginMessage" class="form-message" role="status"></div>
+      </form>
+      <a class="back-link" href="index.html">← Kembali ke halaman masyarakat</a>
+    </div>
+  </div>
+
+  <div id="dashboardView" class="dashboard-shell hidden">
+    <aside class="sidebar">
+      <a class="side-brand" href="index.html"><img src="assets/logo-sapa-ali.webp" alt=""><b>SAPA ALI</b></a>
+      <div class="side-caption">MENU UTAMA</div>
+      <a class="side-link active" href="#overview">▦ <span>Dashboard</span></a>
+      <a class="side-link" href="#reports">☷ <span>Data Laporan</span></a>
+      <div class="sidebar-bottom"><a class="side-link" href="index.html">↗ <span>Halaman Publik</span></a><button id="logoutBtn" class="side-link logout">⇥ <span>Keluar</span></button></div>
+    </aside>
+    <main class="dashboard-main">
+      <header class="dash-topbar"><div><span class="eyebrow">PUSAT PENGELOLAAN</span><h1>Dashboard Admin</h1></div><div class="admin-user"><span class="avatar">A</span><span><b id="adminName">Administrator</b><small>Admin Utama</small></span></div></header>
+      <section id="overview" class="dash-content">
+        <div class="dash-title-row"><div><h2>Ringkasan Laporan</h2><p>Pantau seluruh aspirasi masyarakat dari RW 01–10.</p></div><button class="btn btn-outline" id="refreshBtn">↻ Perbarui</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon red">▤</span><small>Total laporan</small><strong id="totalStat">—</strong></article>
+          <article class="stat-card"><span class="stat-icon orange">◷</span><small>Laporan baru</small><strong id="newStat">—</strong></article>
+          <article class="stat-card"><span class="stat-icon blue">↻</span><small>Sedang diproses</small><strong id="processStat">—</strong></article>
+          <article class="stat-card"><span class="stat-icon green">✓</span><small>Selesai</small><strong id="doneStat">—</strong></article>
+        </div>
+        <div class="dash-panels">
+          <section class="panel"><div class="panel-heading"><div><h3>Laporan per RW</h3><p>Distribusi laporan berdasarkan wilayah</p></div></div><div id="rwChart" class="bar-chart"></div></section>
+          <section class="panel"><div class="panel-heading"><div><h3>Status laporan</h3><p>Ringkasan tindak lanjut admin</p></div></div><div id="statusSummary" class="status-summary"></div></section>
+        </div>
+        <section id="reports" class="panel reports-panel">
+          <div class="panel-heading reports-heading"><div><h3>Semua Laporan</h3><p>Data aspirasi yang masuk dari masyarakat.</p></div><button class="btn btn-outline" id="exportBtn">⇩ Export CSV</button></div>
+          <div class="filters">
+            <input id="searchInput" placeholder="Cari nama, ID, atau komentar...">
+            <select id="filterRw"><option value="">Semua RW</option></select>
+            <select id="filterStatus"><option value="">Semua status</option><option>BARU</option><option>DIVERIFIKASI</option><option>DIPROSES</option><option>SELESAI</option><option>DITOLAK</option></select>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>ID / Tanggal</th><th>Pelapor</th><th>Wilayah</th><th>Komentar</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="reportsBody"><tr><td colspan="6" class="empty-cell">Memuat data...</td></tr></tbody></table></div>
+          <div class="table-footer"><span id="resultCount">0 laporan</span><button class="btn btn-text" id="clearFilters">Reset filter</button></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div id="detailModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card"><div class="modal-head"><div><span class="eyebrow">DETAIL PENGADUAN</span><h2 id="modalTitle">Detail laporan</h2></div><button class="icon-btn" id="closeModal" aria-label="Tutup">×</button></div>
+      <div id="detailContent"></div>
+      <div class="field"><label for="statusEdit">Status laporan</label><select id="statusEdit"><option>BARU</option><option>DIVERIFIKASI</option><option>DIPROSES</option><option>SELESAI</option><option>DITOLAK</option></select></div>
+      <div class="field"><label for="noteEdit">Catatan admin</label><textarea id="noteEdit" rows="3" maxlength="2000" placeholder="Catatan tindak lanjut (opsional)"></textarea></div>
+      <button class="btn btn-primary btn-submit" id="saveReportBtn">Simpan Perubahan</button><div id="detailMessage" class="form-message"></div>
+    </div>
+  </div>
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

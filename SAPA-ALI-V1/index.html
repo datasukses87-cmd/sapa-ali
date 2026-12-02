@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#c91525">
+  <meta name="description" content="SAPA ALI - Suara Aspirasi dan Pengaduan Masyarakat. Sampaikan aspirasi, wujudkan solusi.">
+  <title>SAPA ALI — Sampaikan Aspirasi</title>
+  <link rel="icon" type="image/webp" href="assets/logo-sapa-ali.webp">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="public-page">
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="SAPA ALI Beranda">
+      <img src="assets/logo-sapa-ali.webp" alt="Logo SAPA ALI">
+      <span><b>SAPA ALI</b><small>Suara Aspirasi dan Pengaduan Masyarakat</small></span>
+    </a>
+    <a class="header-admin" href="admin.html"> <span aria-hidden="true">♙</span> Admin</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">RUANG SUARA MASYARAKAT</span>
+        <h1>Sampaikan Aspirasi,<br><em>Wujudkan Solusi!</em></h1>
+        <p>Setiap suara Anda berarti. Sampaikan aspirasi, kritik, saran, maupun pengaduan untuk lingkungan yang lebih baik.</p>
+        <div class="hero-points"><span>✓ Mudah</span><span>✓ Cepat</span><span>✓ Langsung tercatat</span></div>
+      </div>
+      <div class="hero-art"><img src="assets/logo-sapa-ali.webp" alt="Maskot SAPA ALI"></div>
+    </section>
+
+    <section class="form-section" id="form-laporan">
+      <div class="section-heading">
+        <span class="eyebrow">FORMULIR ONLINE</span>
+        <h2>Kirim Aspirasi Anda</h2>
+        <p>Lengkapi data berikut. Kolom bertanda <b>*</b> wajib diisi.</p>
+      </div>
+      <form id="reportForm" class="report-form">
+        <div class="field">
+          <label for="nama">Nama lengkap <b>*</b></label>
+          <input id="nama" name="nama" type="text" maxlength="100" placeholder="Masukkan nama lengkap" autocomplete="name" required>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="rw">RW <b>*</b></label>
+            <select id="rw" name="rw" required><option value="">Pilih RW</option></select>
+          </div>
+          <div class="field">
+            <label for="rt">RT <b>*</b></label>
+            <select id="rt" name="rt" required disabled><option value="">Pilih RW terlebih dahulu</option></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="wa">Nomor WhatsApp <span class="optional">(opsional)</span></label>
+          <input id="wa" name="wa" type="tel" inputmode="tel" maxlength="20" placeholder="Contoh: 081234567890" autocomplete="tel">
+          <small>Isi jika Anda bersedia dihubungi untuk tindak lanjut.</small>
+        </div>
+        <div class="field">
+          <label for="komentar">Komentar / Aspirasi / Pengaduan <b>*</b></label>
+          <textarea id="komentar" name="komentar" rows="6" minlength="5" maxlength="3000" placeholder="Tuliskan aspirasi, saran, atau pengaduan Anda dengan jelas..." required></textarea>
+          <div class="field-foot"><small>Hindari mencantumkan data pribadi yang tidak diperlukan.</small><small id="charCount">0/3000</small></div>
+        </div>
+        <div class="privacy-note"><span>🔒</span><p>Data laporan hanya dapat diakses oleh admin berwenang dan tidak ditampilkan kepada publik.</p></div>
+        <button class="btn btn-primary btn-submit" id="submitBtn" type="submit">Kirim Aspirasi <span>➜</span></button>
+        <div id="formMessage" class="form-message" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer"><b>SAPA ALI</b><span>Lapor · Pantau · Tindak Lanjut</span><small>© <span id="year"></span> SAPA ALI. Suara masyarakat untuk perubahan.</small></footer>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
